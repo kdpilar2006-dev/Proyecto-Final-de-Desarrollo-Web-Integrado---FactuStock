@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * Rol de cada usuario: "admin" (acceso total) o "vendedor"
+ * (factura, clientes y devoluciones).
+ */
+return new class extends Migration
+{
+    public function up(): void
+    {
+        if (Schema::hasColumn('users', 'rol')) {
+            return; // ya existe si la base se creó con el script SQL
+        }
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('rol', 20)->default('vendedor')->after('email');
+        });
+    }
+
+    public function down(): void
+    {
+        if (Schema::hasColumn('users', 'rol')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->dropColumn('rol');
+            });
+        }
+    }
+};
